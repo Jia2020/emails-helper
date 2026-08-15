@@ -11,11 +11,11 @@ async function post(path, body) {
 }
 
 export function testEmail(cfg) {
-  return post('/email/test', cfg);
+  return post('/email', { action: 'test', ...cfg });
 }
 
 export function sendEmail(payload) {
-  return post('/email/send', payload);
+  return post('/email', { action: 'send', ...payload });
 }
 
 export async function emailjsSend({ serviceId, publicKey, templateId, params, attachments = [] }) {

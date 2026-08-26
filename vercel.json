@@ -1,13 +1,16 @@
 {
-  "buildCommand": "cd client && npm install && npm run build",
+  "buildCommand": "npm install --prefix client && npm run build --prefix client",
   "outputDirectory": "client/dist",
+  "env": {
+    "CORS_ORIGIN": "*"
+  },
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "/api/:path*"
     },
     {
-      "source": "/:path((?!api/).*)",
+      "source": "/:path((?!api|.*\\.).*)",
       "destination": "/index.html"
     }
   ]
